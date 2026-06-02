@@ -123,13 +123,23 @@ class TestFingerprintsApi:
                 ),
             ) as mock_req:
                 await client.fingerprints.search(
-                    FingerprintSearchParams(document_id="doc-001", limit=5)
+                    FingerprintSearchParams(
+                        document_id="doc-001",
+                        limit=5,
+                        org_id="org-1",
+                        tenant_id="tenant-1",
+                    )
                 )
 
                 call_kwargs = mock_req.call_args
                 params = call_kwargs[1].get("params", {})
                 assert params["document_id"] == "doc-001"
                 assert params["limit"] == "5"
+                assert params["org_id"] == "org-1"
+                assert params["tenant_id"] == "tenant-1"
+                # Search is now a public GET and must not send the API key.
+                headers = call_kwargs[1].get("headers") or {}
+                assert "X-Api-Key" not in headers
 
 
 class TestUpload:

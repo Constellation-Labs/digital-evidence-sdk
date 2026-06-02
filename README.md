@@ -18,7 +18,7 @@ digital-evidence-sdk/
 
 **Core module** (default import) — pure crypto, no network dependencies. Works in browsers, Node.js, serverless.
 
-**Network module** (separate import) — HTTP client for the DED Ingestion API. API-key authenticated endpoints for submission/search, plus public endpoints for lookup and proofs.
+**Network module** (separate import) — HTTP client for the DED Ingestion API. API-key authenticated endpoints for submission, plus public endpoints for search, lookup, and proofs.
 
 **MCP server** (`@constellation-network/ded-mcp-server`) — gives any MCP-compatible AI assistant (Claude, Cursor, Windsurf, VS Code, etc.) the ability to notarize documents, query fingerprints, and verify on-chain proofs. See the [MCP server README](packages/mcp-server/README.md) for setup instructions.
 
@@ -128,7 +128,7 @@ const client = new DedClient({
 // Submit fingerprints
 const results = await client.fingerprints.submit([submission]);
 
-// Search fingerprints (authenticated)
+// Search fingerprints (public, no API key)
 const searchResults = await client.fingerprints.search({
   documentId: 'contract-2024-001',
   limit: 10,

@@ -176,6 +176,8 @@ export class DedApiClient {
     params: {
       documentId?: string;
       eventId?: string;
+      orgId?: string;
+      tenantId?: string;
       documentRef?: string;
       datetimeStart?: string;
       datetimeEnd?: string;
@@ -183,12 +185,13 @@ export class DedApiClient {
       limit?: number;
       cursor?: string;
       forward?: boolean;
-    },
-    paymentSignature?: string
-  ): Promise<PaymentOr<PaginatedDataResponse<FingerprintSummary[]>>> {
+    }
+  ): Promise<PaginatedDataResponse<FingerprintSummary[]>> {
     const qs = new URLSearchParams();
     if (params.documentId) qs.set("document_id", params.documentId);
     if (params.eventId) qs.set("event_id", params.eventId);
+    if (params.orgId) qs.set("org_id", params.orgId);
+    if (params.tenantId) qs.set("tenant_id", params.tenantId);
     if (params.documentRef) qs.set("document_ref", params.documentRef);
     if (params.datetimeStart) qs.set("datetime_start", params.datetimeStart);
     if (params.datetimeEnd) qs.set("datetime_end", params.datetimeEnd);
@@ -198,10 +201,8 @@ export class DedApiClient {
     if (params.forward !== undefined)
       qs.set("forward", String(params.forward));
 
-    return this.requestWithPayment<PaginatedDataResponse<FingerprintSummary[]>>(
-      `/fingerprints?${qs}`,
-      {},
-      paymentSignature
+    return this.request<PaginatedDataResponse<FingerprintSummary[]>>(
+      `/fingerprints?${qs}`
     );
   }
 

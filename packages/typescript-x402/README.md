@@ -78,7 +78,7 @@ When `autoPay` is `false`, paid endpoints return a `PaymentRequiredResult` inste
 | `submit(submissions)` | Paid | Submit fingerprints for notarization |
 | `submitInBatches(submissions, batchSize?, delayMs?)` | Paid | Submit in batches (separate payment per batch) |
 | `upload(submissions, documents)` | Paid | Upload fingerprints with documents (multipart) |
-| `search(params)` | Paid | Search fingerprints with filtering and pagination |
+| `search(params)` | Public | Search fingerprints with filtering and pagination (optional org/tenant filters) |
 | `getByHash(hash)` | Public | Get fingerprint detail by hash |
 | `getProof(hash)` | Public | Get Merkle inclusion proof |
 | `getLatest(limit?, status?)` | Public | Get latest fingerprints |

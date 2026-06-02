@@ -168,7 +168,7 @@ describe('FingerprintsApi', () => {
       expect(url).toContain('document_id=doc-001');
       expect(url).toContain('limit=5');
       expect(url).toContain('tags=');
-      expect(options.headers['X-Api-Key']).toBe('test-api-key');
+      expect(options.headers['X-Api-Key']).toBeUndefined();
     });
   });
 

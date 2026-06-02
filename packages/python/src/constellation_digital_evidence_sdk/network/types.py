@@ -104,6 +104,8 @@ class FingerprintSearchParams:
 
     document_id: str | None = None
     event_id: str | None = None
+    org_id: str | None = None
+    tenant_id: str | None = None
     document_ref: str | None = None
     datetime_start: str | None = None
     datetime_end: str | None = None

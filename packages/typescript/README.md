@@ -16,7 +16,7 @@ npm install @constellation-network/digital-evidence-sdk
 
 **Core** (default import) — pure cryptographic operations with no network dependencies. Works in browsers, Node.js, and serverless environments.
 
-**Network** (subpath import) — HTTP client for the Digital Evidence Ingestion API. Provides authenticated endpoints for submission and search, plus public endpoints for lookup and proofs.
+**Network** (subpath import) — HTTP client for the Digital Evidence Ingestion API. Provides authenticated endpoints for submission, plus public endpoints for search, lookup, and proofs.
 
 ```typescript
 // Core — always available
@@ -106,9 +106,9 @@ const client = new DedClient({
 
 // Authenticated
 const results = await client.fingerprints.submit([submission]);
-const search = await client.fingerprints.search({ documentId: 'contract-2024-001' });
 
 // Public (no API key required)
+const search = await client.fingerprints.search({ documentId: 'contract-2024-001' });
 const detail = await client.fingerprints.getByHash(hash);
 const proof = await client.fingerprints.getProof(hash);
 const stats = await client.fingerprints.getStats();

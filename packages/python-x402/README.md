@@ -155,7 +155,7 @@ client = DedX402Client(
 | `submit(submissions)` | Paid | Submit fingerprints for notarization |
 | `submit_in_batches(submissions, batch_size, delay_ms)` | Paid | Submit in batches (separate payment per batch) |
 | `upload(submissions, documents)` | Paid | Upload fingerprints with documents (multipart) |
-| `search(params)` | Paid | Search fingerprints with filtering and pagination |
+| `search(params)` | Public | Search fingerprints with filtering and pagination (optional org/tenant filters) |
 | `get_by_hash(hash)` | Public | Get fingerprint detail by hash |
 | `get_proof(hash)` | Public | Get Merkle inclusion proof |
 | `get_latest(limit, status)` | Public | Get latest fingerprints |

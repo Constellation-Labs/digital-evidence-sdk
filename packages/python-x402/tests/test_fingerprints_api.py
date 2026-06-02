@@ -35,22 +35,28 @@ async def test_submit_calls_post_with_payment():
 
 
 @pytest.mark.asyncio
-async def test_search_calls_get_with_payment():
+async def test_search_uses_public():
     from constellation_digital_evidence_sdk.network.types import FingerprintSearchParams
 
     http = _mock_http()
-    http.get_with_payment.return_value = PaymentResult({"data": [], "pagination": {}})
+    http.get_public.return_value = {"data": [], "pagination": {}}
 
     api = X402FingerprintsApi(http)
-    params = FingerprintSearchParams(document_id="doc1", limit=5)
+    params = FingerprintSearchParams(
+        document_id="doc1", limit=5, org_id="org1", tenant_id="tenant1"
+    )
     result = await api.search(params)
 
-    http.get_with_payment.assert_called_once()
-    call_args = http.get_with_payment.call_args
+    assert result == {"data": [], "pagination": {}}
+    http.get_with_payment.assert_not_called()
+    http.get_public.assert_called_once()
+    call_args = http.get_public.call_args
     assert call_args[0][0] == "/v1/fingerprints"
     query = call_args[0][1]
     assert query["document_id"] == "doc1"
     assert query["limit"] == "5"
+    assert query["org_id"] == "org1"
+    assert query["tenant_id"] == "tenant1"
 
 
 @pytest.mark.asyncio

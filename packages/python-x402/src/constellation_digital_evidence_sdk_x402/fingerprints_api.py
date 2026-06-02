@@ -115,15 +115,17 @@ class X402FingerprintsApi:
             "/v1/fingerprints/upload", body, content_type
         )
 
-    async def search(
-        self, params: FingerprintSearchParams
-    ) -> PaymentOr[dict[str, Any]]:
-        """Search fingerprints with filtering and pagination (x402 payment)."""
+    async def search(self, params: FingerprintSearchParams) -> dict[str, Any]:
+        """Search fingerprints with filtering and pagination (public)."""
         query: dict[str, str] = {}
         if params.document_id:
             query["document_id"] = params.document_id
         if params.event_id:
             query["event_id"] = params.event_id
+        if params.org_id:
+            query["org_id"] = params.org_id
+        if params.tenant_id:
+            query["tenant_id"] = params.tenant_id
         if params.document_ref:
             query["document_ref"] = params.document_ref
         if params.datetime_start:
@@ -139,7 +141,7 @@ class X402FingerprintsApi:
         if params.tags:
             query["tags"] = json.dumps(params.tags)
 
-        return await self._http.get_with_payment("/v1/fingerprints", query)
+        return await self._http.get_public("/v1/fingerprints", query)
 
     # --- Public endpoints (no auth required) ---
 

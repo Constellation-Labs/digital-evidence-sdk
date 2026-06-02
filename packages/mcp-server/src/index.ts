@@ -118,14 +118,14 @@ server.tool(
   downloadDocument.register(client)
 );
 
-// ── Paid tools (require API key or x402 payment) ─────────────────────
-
 server.tool(
   searchFingerprints.name,
   searchFingerprints.description,
   searchFingerprints.inputSchema.shape,
   searchFingerprints.register(client)
 );
+
+// ── Paid tools (require API key or x402 payment) ─────────────────────
 
 server.tool(
   submitFingerprints.name,

@@ -166,7 +166,7 @@ class FingerprintsApi:
         )
 
     async def search(self, params: FingerprintSearchParams) -> dict[str, Any]:
-        """Search fingerprints with filtering and pagination.
+        """Search fingerprints with filtering and pagination (public).
 
         Args:
             params: Search query parameters.
@@ -179,6 +179,10 @@ class FingerprintsApi:
             query["document_id"] = params.document_id
         if params.event_id:
             query["event_id"] = params.event_id
+        if params.org_id:
+            query["org_id"] = params.org_id
+        if params.tenant_id:
+            query["tenant_id"] = params.tenant_id
         if params.document_ref:
             query["document_ref"] = params.document_ref
         if params.datetime_start:
@@ -194,7 +198,7 @@ class FingerprintsApi:
         if params.tags:
             query["tags"] = json.dumps(params.tags)
 
-        return await self._http.get("/v1/fingerprints", query)
+        return await self._http.get_public("/v1/fingerprints", query)
 
     # ─── Public endpoints ──────────────────────────────────────────
 

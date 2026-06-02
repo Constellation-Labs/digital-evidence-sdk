@@ -111,18 +111,18 @@ Add to `.vscode/mcp.json` in your project root:
 | Variable | Required | Description |
 |---|---|---|
 | `DED_API_BASE_URL` | No | API base URL (default: `http://localhost:8081`) |
-| `DED_API_KEY` | No | API key — enables authenticated tools (search, submit, validate, upload) |
+| `DED_API_KEY` | No | API key — enables authenticated tools (submit, validate, upload) |
 | `DED_SIGNING_PRIVATE_KEY` | No | 64-char hex private key — enables signing tools |
 | `DED_SIGNING_PRIVATE_KEY_FILE` | No | Path to a file containing the private key — PEM or raw hex (recommended; use `chmod 600`) |
 
 `DED_SIGNING_PRIVATE_KEY_FILE` takes precedence over `DED_SIGNING_PRIVATE_KEY` if both are set. The file can be either a PEM-encoded EC private key (SEC1 or PKCS#8) or a raw 64-character hex string. PEM is auto-detected and the secp256k1 private key bytes are extracted automatically.
 
-Tools are registered conditionally based on which credentials are provided:
+Tool availability depends on the credentials you provide. The submission tools are always registered but require an API key or x402 payment to call; the signing tools are registered only when a signing key is present:
 
 | Configuration | Available tools | Use case |
 |---|---|---|
-| No credentials | 11 public read-only tools | Browse fingerprints, check statuses, verify proofs |
-| + API key | + search, submit, validate, upload | Submit pre-signed fingerprints, search history |
+| No credentials | 12 public read-only tools | Browse and search fingerprints, check statuses, verify proofs |
+| + API key or x402 payment | submit, validate, upload | Submit pre-signed fingerprints, upload documents |
 | + Signing key | + sign, prepare, notarize | Full autonomous notarization |
 
 ## Tools
@@ -142,12 +142,12 @@ Tools are registered conditionally based on which credentials are provided:
 | `ded_verify_proof` | Verify a fingerprint's MPT inclusion proof against on-chain data |
 | `ded_wait_batch_status` | Poll until a batch reaches a terminal status |
 | `ded_download_document` | Download a stored document by fingerprint hash |
+| `ded_search_fingerprints` | Search fingerprints by document ID, org, tenant, tags, or date range |
 
 ### Authenticated tools (require `DED_API_KEY`)
 
 | Tool | Description |
 |---|---|
-| `ded_search_fingerprints` | Search fingerprints by document ID, org, tenant, tags, or date range |
 | `ded_submit_fingerprints` | Submit signed fingerprints for on-chain notarization |
 | `ded_validate_fingerprints` | Dry-run validation of fingerprint submissions |
 | `ded_upload_document` | Upload local files alongside fingerprint submissions (reads from file path) |
@@ -218,7 +218,7 @@ Polls every 3 seconds until the batch reaches `FINALIZED_COMMITMENT` or `ERRORED
 
 ## x402 pay-per-request
 
-As an alternative to API key authentication, the DED REST API supports [x402](https://www.x402.org/) pay-per-request payments. This allows callers to submit fingerprints, upload documents, and search without an API key or subscription — paying per request with USDC on Base.
+As an alternative to API key authentication, the DED REST API supports [x402](https://www.x402.org/) pay-per-request payments. This allows callers to submit fingerprints and upload documents without an API key or subscription — paying per request with USDC on Base.
 
 | Feature            | API Key + Subscription | x402 Pay-Per-Request     |
 | ---                | ---                    | ---                      |
@@ -231,7 +231,6 @@ As an alternative to API key authentication, the DED REST API supports [x402](ht
 
 - Fingerprint submission: 2 credits ($0.02) each
 - Document upload: fingerprint credits + 1 credit per 100 KB
-- Search query: 1 credit ($0.01)
 
 See the `ded://docs/x402-payment` resource for the full two-step payment flow and client implementation details.
 

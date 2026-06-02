@@ -78,6 +78,8 @@ export type FingerprintStatus =
 export interface FingerprintSearchParams {
   documentId?: string;
   eventId?: string;
+  orgId?: string;
+  tenantId?: string;
   documentRef?: string;
   datetimeStart?: string;
   datetimeEnd?: string;

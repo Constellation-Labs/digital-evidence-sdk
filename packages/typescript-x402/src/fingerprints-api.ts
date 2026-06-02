@@ -141,14 +141,16 @@ export class X402FingerprintsApi {
     );
   }
 
-  /** Search fingerprints with filtering and pagination (x402 payment). */
+  /** Search fingerprints with filtering and pagination (public, no payment). */
   async search(
     params: FingerprintSearchParams
-  ): Promise<PaymentOr<PaginatedResponse<FingerprintDetail[]>>> {
+  ): Promise<PaginatedResponse<FingerprintDetail[]>> {
     const query: Record<string, string> = {};
 
     if (params.documentId) query['document_id'] = params.documentId;
     if (params.eventId) query['event_id'] = params.eventId;
+    if (params.orgId) query['org_id'] = params.orgId;
+    if (params.tenantId) query['tenant_id'] = params.tenantId;
     if (params.documentRef) query['document_ref'] = params.documentRef;
     if (params.datetimeStart) query['datetime_start'] = params.datetimeStart;
     if (params.datetimeEnd) query['datetime_end'] = params.datetimeEnd;
@@ -157,7 +159,7 @@ export class X402FingerprintsApi {
     if (params.forward !== undefined) query['forward'] = String(params.forward);
     if (params.tags) query['tags'] = JSON.stringify(params.tags);
 
-    return this.http.getWithPayment('/v1/fingerprints', query);
+    return this.http.getPublic('/v1/fingerprints', query);
   }
 
   // ─── Public endpoints (no auth required) ────────────────────

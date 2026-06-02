@@ -158,7 +158,7 @@ export class FingerprintsApi {
   }
 
   /**
-   * Search fingerprints with filtering and pagination.
+   * Search fingerprints with filtering and pagination (public, no API key).
    *
    * @param params - Search query parameters
    * @returns Paginated list of fingerprint details
@@ -168,6 +168,8 @@ export class FingerprintsApi {
 
     if (params.documentId) query['document_id'] = params.documentId;
     if (params.eventId) query['event_id'] = params.eventId;
+    if (params.orgId) query['org_id'] = params.orgId;
+    if (params.tenantId) query['tenant_id'] = params.tenantId;
     if (params.documentRef) query['document_ref'] = params.documentRef;
     if (params.datetimeStart) query['datetime_start'] = params.datetimeStart;
     if (params.datetimeEnd) query['datetime_end'] = params.datetimeEnd;
@@ -176,7 +178,7 @@ export class FingerprintsApi {
     if (params.forward !== undefined) query['forward'] = String(params.forward);
     if (params.tags) query['tags'] = JSON.stringify(params.tags);
 
-    return this.http.get<PaginatedResponse<FingerprintDetail[]>>('/v1/fingerprints', query);
+    return this.http.getPublic<PaginatedResponse<FingerprintDetail[]>>('/v1/fingerprints', query);
   }
 
   // ─── Public endpoints (no API key required) ────────────────────
