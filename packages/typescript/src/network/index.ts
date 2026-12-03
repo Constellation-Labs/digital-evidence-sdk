@@ -59,6 +59,7 @@ export type {
   FingerprintSearchParams,
   FingerprintStatus,
   BatchDetail,
+  BatchFingerprint,
   PlatformStats,
   DocumentUploadResultItem,
   ApiErrorResponse,

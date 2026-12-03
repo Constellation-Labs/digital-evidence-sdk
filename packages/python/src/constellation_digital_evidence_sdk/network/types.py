@@ -71,14 +71,40 @@ class FingerprintProof:
 
 @dataclass(frozen=True)
 class BatchDetail:
-    """Batch detail."""
+    """Batch detail, as returned by GET /v1/batches/{batch_id}.
 
-    batch_id: str
+    ``mpt_root`` is the Merkle Patricia Trie root committed on chain for the batch;
+    ``update_hash`` is the hash of the metagraph update message that carried it.
+    """
+
+    id: str
+    org_id: str
     status: str
-    fingerprint_count: int
+    retry_count: int
     created_at: str
-    batch_root: str | None = None
-    finalized_at: str | None = None
+    updated_at: str
+    global_snapshot_hash: str | None = None
+    global_snapshot_ordinal: int | None = None
+    snapshot_hash: str | None = None
+    currency_snapshot_ordinal: int | None = None
+    mpt_root: str | None = None
+    update_hash: str | None = None
+    last_attempt_at: str | None = None
+
+
+@dataclass(frozen=True)
+class BatchFingerprint:
+    """Fingerprint summary, as returned by GET /v1/batches/{batch_id}/fingerprints."""
+
+    id: str
+    hash: str
+    timestamp: str
+    org_id: str
+    status: str
+    created_at: str
+    org_name: str | None = None
+    tenant_id: str | None = None
+    tenant_name: str | None = None
 
 
 @dataclass(frozen=True)

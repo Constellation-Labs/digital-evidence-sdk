@@ -50,14 +50,40 @@ export interface FingerprintProof {
   };
 }
 
-/** Batch detail */
+/** Batch detail, as returned by GET /v1/batches/{batchId} */
 export interface BatchDetail {
-  batchId: string;
+  /** Batch UUID */
+  id: string;
+  orgId: string;
+  /** NEW, QUEUED, PROCESSING, PENDING_COMMITMENT, FINALIZED_COMMITMENT or ERRORED_COMMITMENT */
   status: string;
-  batchRoot?: string;
-  fingerprintCount: number;
+  globalSnapshotHash?: string;
+  globalSnapshotOrdinal?: number;
+  /** Metagraph (currency) snapshot hash the batch was committed in */
+  snapshotHash?: string;
+  currencySnapshotOrdinal?: number;
+  /** Merkle Patricia Trie root committed on chain for this batch */
+  mptRoot?: string;
+  /** Hash of the metagraph update message that carried the batch */
+  updateHash?: string;
+  retryCount: number;
+  lastAttemptAt?: string;
   createdAt: string;
-  finalizedAt?: string;
+  updatedAt: string;
+}
+
+/** Fingerprint summary, as returned by GET /v1/batches/{batchId}/fingerprints */
+export interface BatchFingerprint {
+  id: string;
+  hash: string;
+  /** Fingerprint timestamp from the signed submission */
+  timestamp: string;
+  orgId: string;
+  orgName?: string;
+  tenantId?: string;
+  tenantName?: string;
+  status: string;
+  createdAt: string;
 }
 
 /** Platform-wide statistics */
